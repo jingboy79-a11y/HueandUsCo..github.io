@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Un-BLUE-lievable!</title>
+
+<style>
+/* ---------------- GLOBAL PAGE STYLE ---------------- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4edb, #00d4ff);
+    background-size: cover;
+    animation: bgMove 12s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* ---------------- MAIN CONTAINER ---------------- */
+.main-section {
+    max-width: 1200px;
+    margin: 50px auto;
+    background: linear-gradient(135deg, #f6d8ffdd, #d2e7ffdd);
+    padding: 40px;
+    border-radius: 35px;
+    position: relative;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------- LOGO ---------------- */
+.logo {
+    width: 160px;
+    display: block;
+    margin: 0 auto 20px;
+    animation: softFloat 4s infinite ease-in-out;
+}
+
+@keyframes softFloat {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ---------------- TITLE & TEXT ---------------- */
+h1 {
+    text-align: center;
+    font-size: 48px;
+    font-weight: 900;
+    color: #001d4f;
+}
+
+.description {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    font-size: 19px;
+}
+
+/* ---------------- VIDEO SECTION ---------------- */
+.videos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.video-box {
+    width: 260px;
+    text-align: center;
+    transition: transform .2s;
+}
+
+.video-box:hover {
+    transform: scale(1.05);
+}
+
+.video-player {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ---------------- CAPTIONS ---------------- */
+.caption {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+/* ---------------- POPUP VIDEO ---------------- */
+.popup-bg {
+    position: fixed;
+    inset: 0;
+    background: #000000aa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: .3s;
+}
+
+.popup-bg.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popup-window {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 650px;
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ---------------- DECOR IMAGES ---------------- */
+.decor {
+    position: absolute;
+    width: 210px;
+    opacity: 0.9;
+    animation: float 6s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.left-top { top: -40px; left: -40px; }
+.left-bottom { bottom: -40px; left: -40px; }
+.right-top { top: -40px; right: -40px; }
+.right-bottom { bottom: -40px; right: -40px; }
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 700px) {
+    h1 { font-size: 35px; }
+    .video-box { width: 70%; }
+}
+</style>
+</head>
+<body>
+
+<div class="main-section">
+
+    <!-- Decorations (replace with your images) -->
+    <img src="Flower.png" class="decor left-top">
+    <img src="Flower.png" class="decor left-bottom">
+    <img src="Flower.png" class="decor right-top">
+    <img src="Flower.png" class="decor right-bottom">
+
+    <!-- Logo -->
+    <img src="SIGN.png" class="logo">
+
+    <!-- Title -->
+    <h1>Un-BLUE-lievable!</h1>
+
+    <!-- Description -->
+    <p class="description">
+        Un-BLUE-lievable is a refreshing and healthy drink made from the flowers
+        of butterfly pea plants. A naturally colored blue drink that changes 
+        appearance when calamansi is added.
+    </p>
+
+    <!-- VIDEO GALLERY -->
+    <div class="videos">
+
+        <div class="video-box" onclick="openPopup('AD 2.mov')">
+            <video class="video-player">
+                <source src="AD 2.mov">
+            </video>
+            <p class="caption">Caption 1</p>
+        </div>
+
+        <div class="video-box" onclick="openPopup('AD 1.mp4')">
+            <video class="video-player">
+                <source src="AD 1.mp4">
+            </video>
+            <p class="caption">Caption 2</p>
+        </div>
+
+        <div class="video-box" onclick="openPopup('AD 4.mp4')">
+            <video class="video-player">
+                <source src="AD 4.mp4">
+            </video>
+            <p class="caption">Caption 3</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP VIDEO WINDOW -->
+<div class="popup-bg" id="popup">
+    <div class="popup-window">
+        <video id="popupVideo" style="width:40%;" controls></video><br><br>
+        <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+function openPopup(src) {
+    document.getElementById("popupVideo").src = src;
+    document.getElementById("popup").classList.add("active");
+}
+
+function closePopup() {
+    const popup = document.getElementById("popup");
+    popup.classList.remove("active");
+
+    // Stop video on close
+    document.getElementById("popupVideo").pause();
+    document.getElementById("popupVideo").src = "";
+}
+</script>
+
+</body>
+</html>
